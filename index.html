@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janica Libuna - DHT11 Monitoring</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="header">
+      <div class="logo">J</div>
+      <div class="header-text">
+        <h1>JANICA LIBUNA</h1>
+        <p>Temperature &amp; Humidity Monitoring</p>
+      </div>
+    </header>
+
+    <div id="firebaseStatus" class="status disconnected">
+      Connecting to Firebase...
+    </div>
+
+    <section class="section">
+      <h2>Current Sensor Readings</h2>
+
+      <div class="sensor-grid">
+        <article class="sensor-card">
+          <div class="sensor-icon">🌡️</div>
+          <h3>Temperature</h3>
+          <p id="currentTemperature" class="sensor-value">-- °C</p>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-icon">💧</div>
+          <h3>Humidity</h3>
+          <p id="currentHumidity" class="sensor-value">-- %</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Relay Controls</h2>
+        <span class="section-note">Real-time control</span>
+      </div>
+
+      <div class="relay-grid">
+        <article class="relay-card">
+          <div>
+            <h3>Relay 1</h3>
+            <p class="relay-description">Device 1</p>
+          </div>
+          <div class="relay-actions">
+            <span id="relay1Status" class="relay-state off">OFF</span>
+            <button id="relay1Button" class="relay-button" type="button" disabled>
+              Turn ON
+            </button>
+          </div>
+        </article>
+
+        <article class="relay-card">
+          <div>
+            <h3>Relay 2</h3>
+            <p class="relay-description">Device 2</p>
+          </div>
+          <div class="relay-actions">
+            <span id="relay2Status" class="relay-state off">OFF</span>
+            <button id="relay2Button" class="relay-button" type="button" disabled>
+              Turn ON
+            </button>
+          </div>
+        </article>
+      </div>
+      <p id="relayMessage" class="small-message">
+        Waiting for Firebase connection...
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>Sensor Graph</h2>
+        <select id="graphDate" aria-label="Select graph date">
+          <option value="">No data available</option>
+        </select>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="history-heading">
+        <h2>Sensor History</h2>
+        <button id="toggleHistory" class="secondary-button" type="button">
+          Show History
+        </button>
+      </div>
+
+      <div id="historyContent" class="hidden">
+        <div class="history-toolbar">
+          <select id="historyDate" aria-label="Select history date">
+            <option value="">No data available</option>
+          </select>
+          <span id="recordCount">0 records</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Temperature</th>
+                <th>Humidity</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="3" class="empty-row">No records available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wifi-section">
+      <h2>WiFi Manager</h2>
+      <p>Configure the ESP32 WiFi connection.</p>
+      <a href="/change-wifi" class="main-button">Open WiFi Manager</a>
+      <p class="wifi-note">
+        The WiFi Manager is available when your device is connected to the
+        ESP32's WiFi Manager access point or the same local network.
+      </p>
+    </section>
+
+    <footer>
+      Janica • DHT11 Realtime Environment Monitor
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
